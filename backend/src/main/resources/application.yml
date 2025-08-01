@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+jasypt:
+  encryptor:
+    password: EvoManageSuperSecretKeyForJasypt2024!P@$$wOrd
+    algorithm: PBEWithMD5AndDES
+    property:
+      config:
+        names: spring.datasource.password,spring.redis.password,jwt.secret
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/evomanage?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: evomanage_user
+    password: BLzxnOK6J4p5pwtuGiGLbBWQ+rxhzJtB
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+  redis:
+    host: localhost
+    port: 6379
+    password: Px+BDTwFqof7Of0I/bU1HJ+Q3qA/wadc
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 5
+        min-idle: 1
+        max-wait: 3000ms
+
+jwt:
+  secret: W7oJv85FTiLLfZXebs1/pBPxyTPrmMSMaXjvWQVJPYQ=
+  expiration: 86400000              # 有效期：24小时（单位：毫秒）
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.evomanage.domain
+
+logging:
+  level:
+    root: INFO
+    # com.example.evomanage: DEBUG # 由 logback-spring.xml 中的 dev profile 控制
+    org.springframework.web: INFO   # Spring MVC 日志
+    org.springframework.security: INFO # Spring Security 日志
+    org.mybatis: INFO             # MyBatis 自身日志（不含SQL）
+    # java.sql: DEBUG             # 如果需要看SQL参数和结果，可以在dev profile的logback中开启
+    com.example.evomanage.mapper: DEBUG # Mapper 接口 DEBUG 级别以输出 SQL
+    
+    # Jasypt 日志，如果不再需要详细追踪，可以设为 INFO 或移除
+    org.jasypt: INFO 
+    com.ulisesbocchio.jasyptspringboot: INFO

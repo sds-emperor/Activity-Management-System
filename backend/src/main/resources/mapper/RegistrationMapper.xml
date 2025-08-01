@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.evomanage.mapper.RegistrationMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.evomanage.domain.Registration">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="activity_id" property="activityId" />
+        <result column="status" property="status" />
+        <result column="applied_at" property="appliedAt" />
+        <result column="reviewed_at" property="reviewedAt" />
+        <result column="reviewed_by" property="reviewedBy" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, activity_id, status, applied_at, reviewed_at, reviewed_by
+    </sql>
+
+    <insert id="insert" parameterType="com.example.evomanage.domain.Registration" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO registration (user_id, activity_id, status, applied_at)
+        VALUES (#{userId}, #{activityId}, #{status}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.example.evomanage.domain.Registration">
+        UPDATE registration
+        SET
+          status = #{status},
+          reviewed_at = #{reviewedAt},
+          reviewed_by = #{reviewedBy}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="BaseResultMap" parameterType="long">
+        SELECT <include refid="Base_Column_List" /> FROM registration WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap" parameterType="long">
+        SELECT <include refid="Base_Column_List" /> FROM registration WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectByActivityId" resultMap="BaseResultMap" parameterType="long">
+        SELECT <include refid="Base_Column_List" /> FROM registration WHERE activity_id = #{activityId}
+    </select>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM registration WHERE id = #{id}
+    </delete>
+
+</mapper>

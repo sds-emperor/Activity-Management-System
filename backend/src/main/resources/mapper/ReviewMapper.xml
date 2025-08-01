@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- resources/mapper/ReviewMapper.xml -->
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.evomanage.mapper.ReviewMapper">
+    <resultMap id="BaseResultMap" type="com.example.evomanage.domain.Review">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="activity_id" property="activityId" />
+        <result column="rating" property="rating" />
+        <result column="comment" property="comment" />
+        <result column="created_at" property="createdAt" />
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.evomanage.domain.Review" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO review (user_id, activity_id, rating, comment, created_at)
+        VALUES (#{userId}, #{activityId}, #{rating}, #{comment}, NOW())
+    </insert>
+
+    <select id="selectByActivityId" resultMap="BaseResultMap" parameterType="long">
+        SELECT id, user_id, activity_id, rating, comment, created_at
+        FROM review
+        WHERE activity_id = #{activityId}
+        ORDER BY created_at DESC
+    </select>
+</mapper>

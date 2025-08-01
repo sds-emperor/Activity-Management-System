@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.evomanage.mapper.ActivityMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.evomanage.domain.Activity">
+        <id column="id" property="id" />
+        <result column="title" property="title" />
+        <result column="description" property="description" />
+        <result column="location" property="location" />
+        <result column="start_time" property="startTime" />
+        <result column="end_time" property="endTime" />
+        <result column="deadline" property="deadline" />
+        <result column="capacity" property="capacity" />
+        <result column="created_by" property="createdBy" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, title, description, location, start_time, end_time,
+        deadline, capacity, created_by, created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="com.example.evomanage.domain.Activity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO activity
+        (title, description, location, start_time, end_time, deadline, capacity, created_by, created_at, updated_at)
+        VALUES
+        (#{title}, #{description}, #{location}, #{startTime}, #{endTime}, #{deadline}, #{capacity}, #{createdBy}, NOW(), NOW())
+    </insert>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM activity WHERE id = #{id}
+    </delete>
+
+    <update id="update" parameterType="com.example.evomanage.domain.Activity">
+        UPDATE activity
+        SET
+          title = #{title},
+          description = #{description},
+          location = #{location},
+          start_time = #{startTime},
+          end_time = #{endTime},
+          deadline = #{deadline},
+          capacity = #{capacity},
+          updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultMap="BaseResultMap" parameterType="long">
+        SELECT <include refid="Base_Column_List" /> FROM activity WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" /> FROM activity ORDER BY created_at DESC
+    </select>
+
+    <select id="searchByKeyword" resultMap="BaseResultMap" parameterType="String">
+        SELECT <include refid="Base_Column_List" />
+        FROM activity
+        WHERE title LIKE CONCAT('%', #{keyword}, '%')
+           OR description LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY created_at DESC
+    </select>
+</mapper>

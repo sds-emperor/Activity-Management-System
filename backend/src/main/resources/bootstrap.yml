@@ -1,0 +1,4 @@
+jasypt:
+  encryptor:
+    password: EvoManageSuperSecretKeyForJasypt2024!P@$$wOrd
+    algorithm: PBEWithMD5AndDES 

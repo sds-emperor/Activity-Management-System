@@ -1,0 +1,53 @@
+# === 通用忽略 ===
+# 临时文件
+*.tmp
+*.bak
+*.swp
+
+# 日志文件
+*.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# === 后端（Spring Boot） ===
+# 编译输出
+/backend/target/
+!/backend/target/.gitkeep  # 保留空目录（可选）
+
+# Maven 依赖（本地仓库）
+~/.m2/  # 通常忽略全局 Maven 仓库
+# 或仅忽略项目内的依赖（如果使用嵌入式 Maven）
+# /backend/lib/
+
+# 敏感配置（如 application-dev.yml）
+/backend/src/main/resources/application-*.yml
+/backend/src/main/resources/application-*.properties
+
+# === 前端（Vue 3 + Vite） ===
+# 依赖目录
+/frontend/node_modules/
+
+# 构建输出
+/frontend/dist/
+
+# 开发环境文件
+/frontend/.env
+/frontend/.env.*
+
+# 编辑器配置
+/frontend/.vscode/
+
+# === 其他 ===
+# 忽略所有 .gitignore 本身（避免循环，但这里不需要）
+# .gitignore 必须被跟踪，所以不忽略
